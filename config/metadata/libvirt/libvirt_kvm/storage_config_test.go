@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/dorzheh/deployer/builder/image"
-	"github.com/dorzheh/deployer/utils/hwinfo/guest"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/guest"
 )
 
 var data = []byte(`<?xml version="1.0" encoding="UTF-8"?>
@@ -68,7 +68,7 @@ func TestSetStorageData(t *testing.T) {
 	g.Storage.Disks[0].Path = "/var/lib/libvirt/images/maindisk"
 
 	d := new(meta)
-	str, err := d.SetStorageData(g, "")
+	str, err := d.SetStorageData(g, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

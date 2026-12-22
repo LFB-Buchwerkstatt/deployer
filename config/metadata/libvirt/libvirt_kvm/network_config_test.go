@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/dorzheh/deployer/config/xmlinput"
-	"github.com/dorzheh/deployer/utils/hwinfo/guest"
-	"github.com/dorzheh/deployer/utils/hwinfo/host"
+	"github.com/LFB-Buchwerkstatt/deployer/config/xmlinput"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/guest"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/host"
 )
 
 const expectedSetNetworkDataDirect = `<interface type='direct'>
@@ -148,7 +148,7 @@ func TestSetNetworkDataDirect(t *testing.T) {
 	c.NICLists = lists
 	c.Networks = nets
 	d := new(meta)
-	str, err := d.SetNetworkData(c, "")
+	str, err := d.SetNetworkData(c, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -221,7 +221,7 @@ func TestSetNetworkDataPassthrough(t *testing.T) {
 	c.NICLists = lists
 	c.Networks = nets
 	d := new(meta)
-	str, err := d.SetNetworkData(c, "")
+	str, err := d.SetNetworkData(c, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -294,7 +294,7 @@ func TestSetNetworkDataSRIOV(t *testing.T) {
 	c.NICLists = lists
 	c.Networks = nets
 	d := new(meta)
-	str, err := d.SetNetworkData(c, "")
+	str, err := d.SetNetworkData(c, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -370,7 +370,7 @@ func TestSetNetworkDataBridged(t *testing.T) {
 	c.NICLists = lists
 	c.Networks = nets
 	d := new(meta)
-	str, err := d.SetNetworkData(c, "")
+	str, err := d.SetNetworkData(c, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -444,7 +444,7 @@ func TestSetNetworkDataOVS(t *testing.T) {
 	c.NICLists = lists
 	c.Networks = nets
 	d := new(meta)
-	str, err := d.SetNetworkData(c, "")
+	str, err := d.SetNetworkData(c, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -520,7 +520,7 @@ func TestSetNetworkDataVirtualNet(t *testing.T) {
 	c.NICLists = lists
 	c.Networks = nets
 	d := new(meta)
-	str, err := d.SetNetworkData(c, "")
+	str, err := d.SetNetworkData(c, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -7,14 +7,14 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/dorzheh/deployer/builder"
-	"github.com/dorzheh/deployer/builder/image"
-	"github.com/dorzheh/deployer/config/metadata"
-	libvirtconf "github.com/dorzheh/deployer/config/metadata/libvirt/libvirt_kvm"
-	"github.com/dorzheh/deployer/controller"
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/example/myproduct/common"
-	libvirtpost "github.com/dorzheh/deployer/post_processor/libvirt/libvirt_kvm"
+	"github.com/LFB-Buchwerkstatt/deployer/builder"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/config/metadata"
+	libvirtconf "github.com/LFB-Buchwerkstatt/deployer/config/metadata/libvirt/libvirt_kvm"
+	"github.com/LFB-Buchwerkstatt/deployer/controller"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/example/myproduct/common"
+	libvirtpost "github.com/LFB-Buchwerkstatt/deployer/post_processor/libvirt/libvirt_kvm"
 	"github.com/dorzheh/infra/comm/sshfs"
 )
 
@@ -90,7 +90,7 @@ func (c *FlowCreator) CreateBuilders(d *deployer.CommonData) (b []deployer.Build
 			RootfsMp:    d.RootfsMp,
 			Filler:      common.ImageFiller(d, mainConfig["config_dir"]),
 		}
-		b = append(b, &builder.ImageBuilder{imageData, sshfsConf, util})
+		b = append(b, &builder.ImageBuilder{ImageBuilderData: imageData, SshfsConfig: sshfsConf, Utils: util})
 	}
 
 	metaData := &deployer.MetadataBuilderData{
@@ -99,7 +99,7 @@ func (c *FlowCreator) CreateBuilders(d *deployer.CommonData) (b []deployer.Build
 		UserData: c.config.Metadata,
 	}
 
-	b = append(b, &builder.MetadataBuilder{metaData, c.config.SshConfig})
+	b = append(b, &builder.MetadataBuilder{MetadataBuilderData: metaData, SshConfig: c.config.SshConfig})
 	return
 }
 

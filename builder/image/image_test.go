@@ -50,7 +50,6 @@ var storage = []byte(`<?xml version="1.0" encoding="UTF-8"?>
 `)
 
 var u = &Utils{
-	Grub:   "/tmp/grub",
 	Kpartx: "/tmp/kpartx",
 }
 
@@ -63,6 +62,7 @@ func getConfig() (*Config, error) {
 }
 
 func TestLocalImage(t *testing.T) {
+	skipWithoutImageTools(t)
 	t.Log("=> MKdirAll")
 	if err := os.MkdirAll(rootfsMp, 0755); err != nil {
 		t.Fatal(err)
@@ -86,20 +86,16 @@ func TestLocalImage(t *testing.T) {
 		img.ReleaseOnInterrupt()
 
 		defer func() {
-			t.Log("=> CleanupPre")
-			if err := img.CleanupPre(); err != nil {
-				t.Fatal(err)
-			}
 			t.Log("=> MakeBootable")
 			if err := img.MakeBootable(); err != nil {
 				t.Fatal(err)
 			}
-			t.Log("=> Convert")
-			if err := img.Convert(); err != nil {
+			t.Log("=> Cleanup")
+			if err := img.Cleanup(); err != nil {
 				t.Fatal(err)
 			}
-			t.Log("=>CleanupPost")
-			if err := img.CleanupPost(); err != nil {
+			t.Log("=> Convert")
+			if err := img.Convert(); err != nil {
 				t.Fatal(err)
 			}
 			t.Log("=> Remove")
@@ -114,6 +110,8 @@ func TestLocalImage(t *testing.T) {
 }
 
 func TestRemoteImage(t *testing.T) {
+	skipWithoutImageTools(t)
+	skipWithoutRemoteImageTools(t)
 	t.Log("=> MkdirAll")
 	if err := os.MkdirAll(rootfsMp, 0755); err != nil {
 		t.Fatal(err)
@@ -132,7 +130,7 @@ func TestRemoteImage(t *testing.T) {
 		Password:    "password",
 		PrvtKeyFile: "",
 	}
-	sshfsConf := &sshfs.Config{sshConf, "", ""}
+	sshfsConf := &sshfs.Config{Common: sshConf, SshfsPath: "", FusrmntPath: ""}
 
 	for _, disk := range config.Disks {
 		t.Logf("=> new disk description => %s", disk.Description)
@@ -143,20 +141,16 @@ func TestRemoteImage(t *testing.T) {
 		img.ReleaseOnInterrupt()
 
 		defer func() {
-			t.Log("=> CleanupPre")
-			if err := img.CleanupPre(); err != nil {
-				t.Fatal(err)
-			}
 			t.Log("=> MakeBootable")
 			if err := img.MakeBootable(); err != nil {
 				t.Fatal(err)
 			}
-			t.Log("=> Convert")
-			if err := img.Convert(); err != nil {
+			t.Log("=> Cleanup")
+			if err := img.Cleanup(); err != nil {
 				t.Fatal(err)
 			}
-			t.Log("=>CleanupPost")
-			if err := img.CleanupPost(); err != nil {
+			t.Log("=> Convert")
+			if err := img.Convert(); err != nil {
 				t.Fatal(err)
 			}
 			t.Log("=> Remove")

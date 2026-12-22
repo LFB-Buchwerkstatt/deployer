@@ -6,6 +6,7 @@ import (
 )
 
 func TestEmulator(t *testing.T) {
+	skipWithoutTool(t, "virsh")
 	d := NewDriver(nil)
 	emu, err := d.Emulator("x86_64")
 	if err != nil {
@@ -21,6 +22,7 @@ func TestEmulator(t *testing.T) {
 }
 
 func TestVersion(t *testing.T) {
+	skipWithoutTool(t, "virsh")
 	d := NewDriver(nil)
 	v, err := d.Version()
 	if err != nil {

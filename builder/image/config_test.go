@@ -81,7 +81,7 @@ func TestDataParse(t *testing.T) {
 
 	for _, conf := range d.Configs {
 		for _, disk := range conf.Disks {
-			fmt.Printf("%q\n", disk)
+			fmt.Printf("%v\n", disk)
 		}
 	}
 }

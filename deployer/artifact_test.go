@@ -25,6 +25,7 @@ func TestCreateDestroyLocalCommonArtifact(t *testing.T) {
 }
 
 func TestCreateDestroyRemoteCommonArtifact(t *testing.T) {
+	skipWithoutSSHD(t)
 	if _, err := os.Create(artifactPath); err != nil {
 		t.Error(err)
 		return

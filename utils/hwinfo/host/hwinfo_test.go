@@ -18,6 +18,7 @@ var conf = &ssh.Config{
 }
 
 func TestCPUInfoLocal(t *testing.T) {
+	skipWithoutLshw(t)
 	c, err := NewCollector(nil, "", tmpFile)
 	if err != nil {
 		t.Fatal(err)
@@ -50,6 +51,8 @@ func TestCPUInfoLocal(t *testing.T) {
 }
 
 func TestCPUInfoRemote(t *testing.T) {
+	skipWithoutSSHD(t)
+	skipWithoutLshw(t)
 	c, err := NewCollector(conf, "", tmpFile)
 	if err != nil {
 		t.Fatal(err)
@@ -82,6 +85,7 @@ func TestCPUInfoRemote(t *testing.T) {
 }
 
 func TestNICsInfoLocal(t *testing.T) {
+	skipWithoutLshw(t)
 	c, err := NewCollector(nil, "", tmpFile)
 	if err != nil {
 		t.Fatal(err)
@@ -110,6 +114,8 @@ func TestNICsInfoLocal(t *testing.T) {
 }
 
 func TestNICInfoRemote(t *testing.T) {
+	skipWithoutSSHD(t)
+	skipWithoutLshw(t)
 	c, err := NewCollector(conf, "", tmpFile)
 	if err != nil {
 		t.Fatal(err)
@@ -147,6 +153,7 @@ func printNICInfo(info []*NIC) {
 }
 
 func TestNUMANodesLocal(t *testing.T) {
+	skipWithoutNUMASysfs(t)
 	c, err := NewCollector(nil, "", "")
 	if err != nil {
 		t.Fatal(err)
@@ -162,6 +169,8 @@ func TestNUMANodesLocal(t *testing.T) {
 }
 
 func TestNUMANodesRemote(t *testing.T) {
+	skipWithoutSSHD(t)
+	skipWithoutNUMASysfs(t)
 	c, err := NewCollector(conf, "", "")
 	if err != nil {
 		t.Fatal(err)
@@ -188,6 +197,7 @@ func TestRAMSizeLocal(t *testing.T) {
 }
 
 func TestRAMSizeRemote(t *testing.T) {
+	skipWithoutSSHD(t)
 	c, err := NewCollector(conf, "", "")
 	if err != nil {
 		t.Fatal(err)
