@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/dorzheh/deployer/builder/image"
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 	ssh "github.com/dorzheh/infra/comm/common"
 	"github.com/dorzheh/infra/comm/sshfs"
 )

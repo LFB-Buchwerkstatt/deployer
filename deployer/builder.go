@@ -1,7 +1,7 @@
 package deployer
 
 import (
-	"github.com/dorzheh/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
 )
 
 // Implementers of the interface are responsible for creating

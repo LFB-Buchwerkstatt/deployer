@@ -3,8 +3,8 @@ package libvirt
 import (
 	"strings"
 
-	"github.com/dorzheh/deployer/utils"
-	"github.com/dorzheh/deployer/utils/hwinfo/host"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/host"
 	ssh "github.com/dorzheh/infra/comm/common"
 )
 

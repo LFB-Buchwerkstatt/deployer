@@ -3,7 +3,7 @@ package xmlinput
 import (
 	"errors"
 
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 // ParseXMLInputFile is responsible for parsing a given configuration file

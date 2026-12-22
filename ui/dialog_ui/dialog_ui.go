@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 	. "github.com/dorzheh/go-dialog"
 )
 

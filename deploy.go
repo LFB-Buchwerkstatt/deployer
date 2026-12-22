@@ -1,8 +1,8 @@
 package deployer
 
 import (
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 // Deploy is implementing entire flow

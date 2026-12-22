@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 // isMounted parses /proc/mounts and looking for

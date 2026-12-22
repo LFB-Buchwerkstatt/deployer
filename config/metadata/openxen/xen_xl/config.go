@@ -9,16 +9,16 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/dorzheh/deployer/builder/image"
-	"github.com/dorzheh/deployer/config/metadata"
-	"github.com/dorzheh/deployer/config/xmlinput"
-	"github.com/dorzheh/deployer/controller"
-	"github.com/dorzheh/deployer/deployer"
-	envdriver "github.com/dorzheh/deployer/drivers/env_driver/openxen/xen_xl"
-	hwinfodriver "github.com/dorzheh/deployer/drivers/hwinfo_driver/openxen"
-	"github.com/dorzheh/deployer/utils"
-	"github.com/dorzheh/deployer/utils/hwinfo/guest"
-	"github.com/dorzheh/deployer/utils/hwinfo/host"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/config/metadata"
+	"github.com/LFB-Buchwerkstatt/deployer/config/xmlinput"
+	"github.com/LFB-Buchwerkstatt/deployer/controller"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	envdriver "github.com/LFB-Buchwerkstatt/deployer/drivers/env_driver/openxen/xen_xl"
+	hwinfodriver "github.com/LFB-Buchwerkstatt/deployer/drivers/hwinfo_driver/openxen"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/guest"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/host"
 )
 
 type meta struct{}

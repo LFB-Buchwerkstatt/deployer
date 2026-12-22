@@ -3,9 +3,9 @@ package xen_xl
 import (
 	"regexp"
 
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/drivers/env_driver/openxen/xen_xl"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/drivers/env_driver/openxen/xen_xl"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 	ssh "github.com/dorzheh/infra/comm/common"
 )
 

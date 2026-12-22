@@ -1,8 +1,8 @@
 package deployer
 
 import (
-	"github.com/dorzheh/deployer/builder/image"
-	ui "github.com/dorzheh/deployer/ui/dialog_ui"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	ui "github.com/LFB-Buchwerkstatt/deployer/ui/dialog_ui"
 	ssh "github.com/dorzheh/infra/comm/common"
 )
 

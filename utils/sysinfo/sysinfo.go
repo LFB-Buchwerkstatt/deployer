@@ -7,7 +7,7 @@ package sysinfo
 import (
 	"fmt"
 
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 	ssh "github.com/dorzheh/infra/comm/common"
 )
 

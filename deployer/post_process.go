@@ -1,7 +1,7 @@
 package deployer
 
 import (
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 // PostProcessProgress is responsible for representing a progress

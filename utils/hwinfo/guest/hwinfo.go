@@ -7,10 +7,10 @@ import (
 	"sort"
 	// "strconv"
 
-	"github.com/dorzheh/deployer/builder/image"
-	"github.com/dorzheh/deployer/config/xmlinput"
-	"github.com/dorzheh/deployer/utils"
-	"github.com/dorzheh/deployer/utils/hwinfo/host"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/config/xmlinput"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/host"
 	"strings"
 )
 

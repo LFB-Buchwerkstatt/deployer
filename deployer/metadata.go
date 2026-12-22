@@ -1,7 +1,7 @@
 package deployer
 
 import (
-	"github.com/dorzheh/deployer/utils/hwinfo/guest"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/guest"
 )
 
 // MetadataConfigurator is the interface that has to be implemented

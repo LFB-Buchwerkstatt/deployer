@@ -13,7 +13,7 @@ import (
 	"regexp"
 	"sort"
 
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 	"github.com/dorzheh/infra/utils/ioutils"
 )
 

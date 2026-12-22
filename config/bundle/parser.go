@@ -3,9 +3,9 @@ package bundle
 import (
 	"errors"
 
-	"github.com/dorzheh/deployer/config/xmlinput"
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/config/xmlinput"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 type BundleStrategy interface {

@@ -3,11 +3,11 @@
 package common
 
 import (
-	"github.com/dorzheh/deployer/builder/image"
-	"github.com/dorzheh/deployer/controller"
-	"github.com/dorzheh/deployer/deployer"
-	gui "github.com/dorzheh/deployer/ui"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/controller"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	gui "github.com/LFB-Buchwerkstatt/deployer/ui"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 func RegisterSteps(d *deployer.CommonData, storageConfigFile string) (*deployer.CommonConfig, error) {

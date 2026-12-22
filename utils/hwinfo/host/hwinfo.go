@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	"github.com/clbanning/mxj"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 	ssh "github.com/dorzheh/infra/comm/common"
 )
 

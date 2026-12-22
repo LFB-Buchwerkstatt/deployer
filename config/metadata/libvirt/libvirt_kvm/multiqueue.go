@@ -1,9 +1,9 @@
 package libvirt_kvm
 
 import (
-	envdriver "github.com/dorzheh/deployer/drivers/env_driver/libvirt/libvirt_kvm"
-	"github.com/dorzheh/deployer/utils"
-	"github.com/dorzheh/deployer/utils/sysinfo"
+	envdriver "github.com/LFB-Buchwerkstatt/deployer/drivers/env_driver/libvirt/libvirt_kvm"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/sysinfo"
 	ssh "github.com/dorzheh/infra/comm/common"
 )
 

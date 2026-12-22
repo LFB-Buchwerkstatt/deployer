@@ -3,9 +3,9 @@ package libvirt_kvm
 import (
 	"regexp"
 
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/drivers/env_driver/libvirt/libvirt_kvm"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/drivers/env_driver/libvirt/libvirt_kvm"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 	ssh "github.com/dorzheh/infra/comm/common"
 )
 

@@ -4,10 +4,10 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/dorzheh/deployer/config/xmlinput"
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/utils"
-	"github.com/dorzheh/deployer/utils/hwinfo/host"
+	"github.com/LFB-Buchwerkstatt/deployer/config/xmlinput"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/host"
 )
 
 // GetAllowedNICs responsible for fetching Network ports satisfying user configuration

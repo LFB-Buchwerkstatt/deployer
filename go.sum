@@ -1,0 +1,10 @@
+github.com/clbanning/mxj v0.0.0-20150824181036-87ef56c6f157 h1:xXWPOK7MadCL0LSGSupR/9iaDpe8uWLc6f1D0ocWCnk=
+github.com/clbanning/mxj v0.0.0-20150824181036-87ef56c6f157/go.mod h1:BVjHeAH+rl9rs6f+QIpeRl0tfu10SXn1pUSa5PVGJng=
+github.com/dorzheh/go-dialog v0.0.0-20150819201840-c8e7b7c6fe97 h1:RbnpCtc0dvu97eoJWYFg1cvcN4QNZCszOICMi09RmWo=
+github.com/dorzheh/go-dialog v0.0.0-20150819201840-c8e7b7c6fe97/go.mod h1:pYS7D12ViJqlDYbzs9VQj/NsuZiNAjV5tGS4tTblI6w=
+github.com/dorzheh/infra v0.0.0-20150325085145-7a1321c45e85 h1:w366jR3DyYMC8qmwn9R0CRsRhrulW6o8Jno6WMwg8V4=
+github.com/dorzheh/infra v0.0.0-20150325085145-7a1321c45e85/go.mod h1:djkvcuWlY+c1oDwT/VpCyUsDIsiyRsPfsAHJ6beAe/I=
+github.com/fatih/structs v0.0.0-20150526064352-a9f7daa9c272 h1:0fRL8zAP1oZiyz+nKKlJsW7yAIHeIjMOCr4fmGximHk=
+github.com/fatih/structs v0.0.0-20150526064352-a9f7daa9c272/go.mod h1:9NiDSp5zOcgEDl+j00MP/WkGVPOlPRLejGD8Ga6PJ7M=
+golang.org/x/crypto v0.0.0-20150830180642-aedad9a179ec h1:QDhlVdap91k4Ttt4tbounelV2lm4cj2lCZoBK45NbQk=
+golang.org/x/crypto v0.0.0-20150830180642-aedad9a179ec/go.mod h1:6SG95UA2DQfeDnfUPMdvaQW0Q7yPrPDi9nlGo2tz2b4=

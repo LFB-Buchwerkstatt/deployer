@@ -1,7 +1,7 @@
 package guest
 
 import (
-	"github.com/dorzheh/deployer/utils/hwinfo/host"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/host"
 )
 
 type PCI struct {

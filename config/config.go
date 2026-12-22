@@ -3,7 +3,7 @@ package config
 import (
 	"fmt"
 
-	"github.com/dorzheh/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
 )
 
 func StorageConfig(pathToMainImage string, configIndex image.ConfigIndex, sconf *image.Storage, diskSizeMbSlice []int) (*image.Config, error) {

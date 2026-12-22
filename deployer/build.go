@@ -4,7 +4,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 // BuildProgress is responsible for running appropriate builders

@@ -40,7 +40,7 @@ import (
 	"fmt"
 	"io/ioutil"
 
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 type StorageType string

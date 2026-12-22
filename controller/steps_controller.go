@@ -2,7 +2,7 @@ package controller
 
 import (
 	"errors"
-	"github.com/dorzheh/deployer/ui/dialog_ui"
+	"github.com/LFB-Buchwerkstatt/deployer/ui/dialog_ui"
 	"os"
 )
 

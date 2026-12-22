@@ -1,7 +1,7 @@
 package deployer
 
 import (
-	"github.com/dorzheh/deployer/utils/hwinfo/host"
+	"github.com/LFB-Buchwerkstatt/deployer/utils/hwinfo/host"
 )
 
 // EnvDriver is the interface that has to be implemented in order

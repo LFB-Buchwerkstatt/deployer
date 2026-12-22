@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/dorzheh/deployer/deployer"
-	libvirt_kvm "github.com/dorzheh/deployer/example/myproduct/env/libvirt/kvm"
-	"github.com/dorzheh/deployer/example/myproduct/env/openxen"
-	gui "github.com/dorzheh/deployer/ui"
-	"github.com/dorzheh/deployer/ui/dialog_ui"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	libvirt_kvm "github.com/LFB-Buchwerkstatt/deployer/example/myproduct/env/libvirt/kvm"
+	"github.com/LFB-Buchwerkstatt/deployer/example/myproduct/env/openxen"
+	gui "github.com/LFB-Buchwerkstatt/deployer/ui"
+	"github.com/LFB-Buchwerkstatt/deployer/ui/dialog_ui"
 	"github.com/dorzheh/infra/utils/archutils"
 	//"fmt"
 )

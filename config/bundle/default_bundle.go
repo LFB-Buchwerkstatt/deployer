@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/dorzheh/deployer/builder/image"
-	"github.com/dorzheh/deployer/config/xmlinput"
-	"github.com/dorzheh/deployer/deployer"
-	"github.com/dorzheh/deployer/ui"
-	gui "github.com/dorzheh/deployer/ui/dialog_ui"
-	"github.com/dorzheh/deployer/utils"
+	"github.com/LFB-Buchwerkstatt/deployer/builder/image"
+	"github.com/LFB-Buchwerkstatt/deployer/config/xmlinput"
+	"github.com/LFB-Buchwerkstatt/deployer/deployer"
+	"github.com/LFB-Buchwerkstatt/deployer/ui"
+	gui "github.com/LFB-Buchwerkstatt/deployer/ui/dialog_ui"
+	"github.com/LFB-Buchwerkstatt/deployer/utils"
 )
 
 // Configuration example:
