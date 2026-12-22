@@ -1111,7 +1111,6 @@ MainLoop:
 			c.NUMAs[vnumaInt].CPUPin[vcpuInt] = cpus
 			continue MainLoop
 		}
-		break
 	}
 
 	// ui.Output(gui.Warning, "CPU "+hCPUnotOnce+" is assigned to more than one vCPU")

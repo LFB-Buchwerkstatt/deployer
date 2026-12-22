@@ -211,7 +211,6 @@ func createTestListMultipleNUMAs() []NICList {
 	list2.Add(gn5)
 	list2.Add(gn6)
 	return []NICList{list1, list2}
-	return []NICList{list1}
 }
 
 func TestSetTopologySingleNUMA(t *testing.T) {

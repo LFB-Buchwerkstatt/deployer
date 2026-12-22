@@ -50,7 +50,19 @@ All `.go` files that imported `github.com/dorzheh/deployer/...` now import `gith
 | several `*_test.go` | one `t.Skip` or `skipWithout...` line at the top of the affected tests | see below |
 | `skip_test.go` in `builder/image`, `deployer`, `utils/hwinfo/host`, `config/metadata/libvirt/libvirt_kvm` | added | skip helpers |
 
-No non-test code outside `example/` changed except import paths.
+| `ui/dialog_ui/dialog_ui.go` | removed two `return nil` after endless loops (`Progress`, `Wait`); in `GetPasswordFromInput` removed the never-run `if confirm` block, the final `return` and the then unused label `MainLoop` | vet `unreachable`; behaviour unchanged |
+| `ui/ui.go` | removed a `break` after the endless `InternalLoop` | vet `unreachable`; behaviour unchanged |
+| `utils/hwinfo/guest/hwinfo_test.go` | removed a second `return` after the first one | vet `unreachable`; behaviour unchanged |
+
+No other non-test code outside `example/` changed, except import paths.
+
+### Password confirmation in `GetPasswordFromInput`
+
+The 2016 code contains a password confirmation step that **could never run**: `original-2016:ui/dialog_ui/dialog_ui.go`, lines 326-353 (with the trailing `return` on line 355). The password loop above it (lines 308-325) has no `break`; it can only leave the function. So the first non-empty password is returned and the `confirm` argument is ignored. The only caller (`ui/ui.go:202`) passes `false`.
+
+The dead block had further bugs that would have shown if it had run: line 340 calls `err.Error()` without a nil check (panic on success), every branch of that `switch` leaves the loop, and so the comparison `passwd1 == passwd2` on line 350 was unreachable too.
+
+The block was removed only to satisfy `go vet`. The logic was **not** repaired: the confirmation is still never asked for or compared. Read the original with `git show original-2016:ui/dialog_ui/dialog_ui.go`.
 
 Because the import paths changed, import blocks are no longer in `gofmt` order in places (`utils/hwinfo/host/hwinfo.go` is newly listed by `gofmt -l`; the other files it lists were already unformatted in 2016). Nothing was reformatted.
 
@@ -58,17 +70,7 @@ Because the import paths changed, import blocks are no longer in `gofmt` order i
 
 ## go vet
 
-The Dockerfile runs `go vet -unreachable=false ./...`; all other analyzers pass. Plain `go vet ./...` **fails** with these original findings, left untouched:
-
-    ui/dialog_ui/dialog_ui.go:160:2: unreachable code
-    ui/dialog_ui/dialog_ui.go:183:2: unreachable code
-    ui/dialog_ui/dialog_ui.go:326:3: unreachable code
-    ui/dialog_ui/dialog_ui.go:346:5: unreachable code
-    ui/dialog_ui/dialog_ui.go:355:2: unreachable code
-    ui/ui.go:1114:3: unreachable code
-    utils/hwinfo/guest/hwinfo_test.go:214:2: unreachable code
-
-The one at `dialog_ui.go:346` is a real bug (see below); removing the code would erase it, and Go has no per-line way to silence vet.
+Plain `go vet ./...` passes, and the Dockerfile runs it. The seven `unreachable code` findings of the original were removed as listed above.
 
 ## Skipped tests
 
@@ -111,8 +113,8 @@ The remote tests expect the credentials written in the test files; with an sshd 
 | `builder/image/image.go:532`; `deployer/build.go:52` | fixed one-second sleeps instead of waiting for a condition |
 | `deployer/build.go:38` onwards | builds cannot be cancelled: no `context`, no timeout |
 | `ui/dialog_ui/dialog_ui.go:87`; `ui/ui.go:50, 70, 196, 211, 271, 301`; `controller/steps_controller.go:41`; `config/metadata/config.go:203, 221` | `os.Exit` deep in UI and library code, skipping deferred cleanup |
-| `ui/dialog_ui/dialog_ui.go:340` | `err.Error()` without a nil check: password confirmation panics when the dialog succeeds, and the passwords are never compared |
-| `ui/dialog_ui/dialog_ui.go:169-183` | busy polling loop with `default:` and a sleep instead of a blocking `select` |
+| `ui/dialog_ui/dialog_ui.go:302` | `confirm` argument silently ignored: a password is never confirmed (see above) |
+| `ui/dialog_ui/dialog_ui.go:168-181` | busy polling loop with `default:` and a sleep instead of a blocking `select` |
 | `utils/hwinfo/host/hwinfo.go:44` | cache file written with mode `0` (unreadable for non-root) |
 | `utils/hwinfo/host/hwinfo.go:286` | error ignored |
 | `utils/runfunc.go:44` | `"sudo " + command` only elevates the first command of a pipeline or list |

@@ -157,7 +157,6 @@ func (ui *DialogUi) Progress(title, pbMsg string, duration time.Duration, step i
 			time.Sleep(duration)
 		}
 	}
-	return nil
 }
 
 // Wait communicates with a progress bar while a given function is executed
@@ -180,7 +179,6 @@ func (ui *DialogUi) Wait(msg string, pause, timeOut time.Duration, done chan err
 			time.Sleep(pause)
 		}
 	}
-	return nil
 }
 
 // GetPathToFileFromInput uses a dialog session for getting path to a file
@@ -302,7 +300,6 @@ func (ui *DialogUi) GetFromInput(title, defaultInput, helpButtonLabel, extraButt
 //GetPasswordFromInput uses a dialog session for reading user password from user input
 //Returns password string
 func (ui *DialogUi) GetPasswordFromInput(host, user, helpButtonLabel, extraButtonLabel string, confirm bool) (passwd1 string, err error) {
-MainLoop:
 	for {
 		msg := fmt.Sprintf("\"%s\" password on the host %s", user, host)
 		for {
@@ -323,36 +320,7 @@ MainLoop:
 				return
 			}
 		}
-		if confirm {
-			var passwd2 string
-			msg = "Password confirmation for user \"" + user + "\""
-			for {
-				if extraButtonLabel != "" {
-					ui.SetExtraLabel(extraButtonLabel)
-				}
-				ui.HelpButton(true)
-				ui.SetHelpLabel("Back")
-				ui.SetSize(8, len(msg)+5)
-				ui.SetTitle(msg)
-				ui.HelpButton(true)
-				ui.SetHelpLabel("Back")
-				passwd2, err = ui.Passwordbox(true)
-				switch err.Error() {
-				case DialogMoveBack:
-					continue MainLoop
-				default:
-					return
-				}
-				if passwd2 != "" {
-					break
-				}
-			}
-			if passwd1 == passwd2 {
-				return
-			}
-		}
 	}
-	return
 }
 
 func getMsgAndWidth(mtype string, stroki ...string) (string, int, int) {
