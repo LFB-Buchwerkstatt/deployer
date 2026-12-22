@@ -10,7 +10,7 @@ Goal of the `go-1.27` branch: **compatibility and buildability only**. The desig
 
 ## Dependencies
 
-Every module is pinned to exactly the Godeps revision. No upgrades or replacements were needed.
+Every module is pinned to exactly the Godeps revision. No upgrades or replacements were needed. (The 2016 tree could not be built from `Godeps/` alone: `infra/utils`, `infra/utils/archutils` and `infra/utils/sysutils` are used but were never vendored. The module contains them at the same revision.)
 
 | Module | Godeps revision | go.mod version |
 |---|---|---|
@@ -48,8 +48,7 @@ All `.go` files that imported `github.com/dorzheh/deployer/...` now import `gith
 | `config/metadata/libvirt/libvirt_kvm/cpu_tune_config_test.go` | test data is now `[]*guest.NUMA`; `fmt.Printf(x)` -> `fmt.Print(x)` | did not compile; vet `printf` |
 | `config/metadata/libvirt/libvirt_kvm/network_config_test.go`, `storage_config_test.go` | third argument `nil` added | did not compile: signature gained a parameter (production code passes `nil`) |
 | several `*_test.go` | one `t.Skip` or `skipWithout...` line at the top of the affected tests | see below |
-| `skip_test.go` in `builder/image`, `deployer`, `utils/hwinfo/host`, `config/metadata/libvirt/libvirt_kvm` | added | skip helpers |
-
+| `skip_test.go` in `builder/image`, `deployer`, `utils/hwinfo/host`, `config/metadata/libvirt/libvirt_kvm`, `drivers/env_driver/libvirt/libvirt_kvm` | added | skip helpers |
 | `ui/dialog_ui/dialog_ui.go` | removed two `return nil` after endless loops (`Progress`, `Wait`); in `GetPasswordFromInput` removed the never-run `if confirm` block, the final `return` and the then unused label `MainLoop` | vet `unreachable`; behaviour unchanged |
 | `ui/ui.go` | removed a `break` after the endless `InternalLoop` | vet `unreachable`; behaviour unchanged |
 | `utils/hwinfo/guest/hwinfo_test.go` | removed a second `return` after the first one | vet `unreachable`; behaviour unchanged |
@@ -88,9 +87,11 @@ Plain `go vet ./...` passes, and the Dockerfile runs it. The seven `unreachable 
 | `utils/hwinfo/host`: TestRAMSizeRemote | no sshd | skipped |
 | `utils/hwinfo/host`: TestNUMANodesLocal, TestNUMANodesRemote | no `/sys/devices/system/node/node0` (Remote also: no sshd) | skipped |
 
-Known original bug in TestParseConfig: commit `a21b772` changed the tag of `Config.RAM` in `config/bundle/default_bundle.go` from `ram` to `ram_mb`; the test XML (and the example comment above the type) still say `<ram>`.
+Known original bug in TestParseConfig: commit `c09405b` (2015-02-02) changed the tag of `Config.RAM` in the default bundle from `ram` to `ram_mb` (the file was later moved to `config/bundle/default_bundle.go`); the test XML (and the example comment above the type) still say `<ram>`.
 
-The remote tests expect the credentials written in the test files; with an sshd that does not accept them they fail.
+The remote tests expect the credentials written in the test files; with an sshd that does not accept them they fail. The files disagree about the root password (`deployer/artifact_test.go:39` and `utils/hwinfo/host/hwinfo_test.go:17`), so one sshd cannot satisfy all of them in one run.
+
+TestLocalImage and TestRemoteImage would probably fail even on a fully equipped host: they call `MakeBootable`, which runs `chroot ... which grub` (`builder/image/image.go:232`) inside a file system the test has just created and left empty. This follows from reading the code; it was not run on real loop devices.
 
 ### Limits of what these tests show
 - Several tests only print their result and assert nothing beyond "no error".
